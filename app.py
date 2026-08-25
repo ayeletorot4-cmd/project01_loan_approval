@@ -42,11 +42,13 @@ MODEL_METRICS = {
 
 @app.route("/")
 def home():
+    '''Render the main website page.'''
     return render_template("index.html")
 
 
 @app.route("/model-info")
 def model_info():
+    '''Return model information and evaluation metrics.'''
     model_data = load_loan_model()
     svc = model_data["model"].named_steps["svc"]
 
@@ -61,6 +63,7 @@ def model_info():
 
 @app.route("/predict", methods=["POST"])
 def predict():
+    '''Receive application data and return a loan prediction.'''
     try:
         data = request.get_json()
 
